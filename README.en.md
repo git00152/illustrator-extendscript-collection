@@ -7,7 +7,7 @@ A collection of ExtendScript (`.jsx`) files for production work in Adobe Illustr
 This is an unofficial personal project. It is not affiliated with, approved, certified, or sponsored by Adobe Inc. The scripts do not update themselves, do not download external files automatically, and do not run downloaded files automatically.
 
 > [!NOTE]
-> Script dialogs and messages are currently in Japanese, except for `curve-converter-v2`, which is in English.
+> Script dialogs and messages are currently in Japanese, except for `curve-converter-v2`, which is in English. This includes the `ink-bleed` panel.
 > In a non-Japanese version of Illustrator, `trim-marks` cannot find the registration swatch by its Japanese name and draws the marks in CMYK 100/100/100/100 instead of Registration.
 
 ## Included scripts
@@ -20,9 +20,10 @@ This is an unofficial personal project. It is not affiliated with, approved, cer
 | [`curve-converter-v2`](scripts/curve-converter-v2/curve-converter-v2.jsx) | Converts the corners of a rectangle or convex polygon into superellipse, G2, clothoid, or G3 curves. Supports per-corner application, preview, and restoring on Cancel. | Selected path |
 | [`curve-optimizer`](scripts/curve-optimizer/curve-optimizer.jsx) | Applies G2 curvature-continuity correction to the anchors of the selected paths and previews a curvature comb. | Editable selected paths |
 | [`trim-marks`](scripts/trim-marks/trim-marks.jsx) | Generates trim marks on a dedicated layer around the bounding box of the selected objects, at a gap you specify in mm. | Selected objects |
+| [`ink-bleed`](scripts/ink-bleed/) | Adds ink bleed and dry-brush strokes to the selected objects as vector paths. Comes as a CEP panel (recommended) and a standalone script, with preview, presets, partial application, and a randomness control. | Selected objects |
 | [`layer-order-by-position`](scripts/layer-order-by-position/layer-order-by-position.jsx) | Restacks selected objects in the same parent layer or group in visual order: top to bottom, then left to right. | Two or more selected objects with the same parent |
 
-`curve-converter-v2` and `curve-optimizer` load the `lib/` folder in the same directory at run time. Keep the whole directory together instead of moving only the entry script. For details, see the [script catalog](docs/SCRIPT_CATALOG.md) (Japanese).
+`curve-converter-v2` and `curve-optimizer` load the `lib/` folder in the same directory at run time. The `ink-bleed` standalone script also loads `ink-bleed-panel/js/ink-engine.js`. Keep the whole directory together instead of moving only the entry script. To install the `ink-bleed` panel, see [scripts/ink-bleed/README.md](scripts/ink-bleed/README.md) (Japanese). For details, see the [script catalog](docs/SCRIPT_CATALOG.md) (Japanese).
 
 ## How to run
 

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>インクの滲み・かすれ</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="row">
+    <label class="lbl" for="preset">プリセット</label>
+    <select id="preset"></select>
+  </div>
+
+  <fieldset>
+    <legend>滲み</legend>
+    <div id="g-bleed"></div>
+  </fieldset>
+  <fieldset>
+    <legend>かすれ</legend>
+    <div id="g-kasure"></div>
+    <p class="note">線は筆の進む方向がパスの向きになります（角度は塗りのみ）。</p>
+  </fieldset>
+  <fieldset>
+    <legend>質感</legend>
+    <div id="g-tex"></div>
+  </fieldset>
+  <fieldset>
+    <legend>部分適用</legend>
+    <div id="g-part"></div>
+    <p class="note">ダイレクト選択ツールでアンカーポイントを一部だけ選ぶと、その周辺だけに効果がかかります。</p>
+  </fieldset>
+  <fieldset>
+    <legend>出力</legend>
+    <div class="row">
+      <label class="lbl" for="quality">精細さ</label>
+      <select id="quality">
+        <option value="0">速い</option>
+        <option value="1">標準</option>
+        <option value="2">高精細</option>
+      </select>
+    </div>
+    <div class="row">
+      <label class="lbl" for="original">元のオブジェクト</label>
+      <select id="original">
+        <option value="0">非表示にする</option>
+        <option value="1">そのまま残す</option>
+        <option value="2">削除する</option>
+      </select>
+    </div>
+    <label class="check"><input type="checkbox" id="combine"> 選択全体を1つとして処理</label>
+    <div class="row">
+      <label class="lbl" for="seed">シード</label>
+      <input type="number" id="seed" min="1" step="1">
+      <button id="shuffle" type="button">別の形</button>
+    </div>
+  </fieldset>
+
+  <label class="check"><input type="checkbox" id="auto"> 設定を変えたら自動でプレビュー</label>
+  <div class="buttons">
+    <button id="btn-preview" type="button">プレビュー</button>
+    <button id="btn-cancel" type="button">取り消し</button>
+    <button id="btn-apply" type="button" class="primary">適用</button>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <p id="status" class="status">オブジェクトを選択して「プレビュー」か「適用」を押してください。</p>
+
+  <script src="js/ink-engine.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

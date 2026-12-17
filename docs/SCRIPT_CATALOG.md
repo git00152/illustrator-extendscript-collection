@@ -67,3 +67,25 @@
 - 役割: 同じ親レイヤーまたはグループ内にある選択オブジェクトを、視覚上の位置に合わせて重ね直します。
 - 入力: 同じ親を持つ 2 個以上の選択オブジェクトです。
 - 動作: `visibleBounds` の上端を優先し、同じ高さでは左端を比較してソートします。下側のオブジェクトから前面へ移動し、上側が前面になる順序にします。
+
+## Effect tools
+
+### `scripts/ink-bleed/ink-bleed-panel/`
+
+- 種別: CEPパネル（推奨）。導入方法は [scripts/ink-bleed/README.md](../scripts/ink-bleed/README.md) にあります。
+- 役割: 選択したパス・複合パス・グループ・テキストに、インクの滲みと筆のかすれを加えます。
+- 動作: 生成処理はパネル側で行い、Illustrator 側の `jsx/host.jsx` は選択の読み取りとパスの書き込みだけを行います。結果は元のオブジェクトの上に「Ink Bleed」グループとして作られます。プレビュー、自動更新、取り消し、プリセット、選択したアンカーポイント付近だけへの部分適用、揺らぎのランダム性の調節に対応します。
+- 保存: 設定はパネルの localStorage に保存します。Node.js は有効にしていません。
+- 注意: 署名済み ZXP としては配布していないため、導入には PlayerDebugMode の設定が必要です。
+
+### `scripts/ink-bleed/ink-bleed.jsx`
+
+- 種別: 実行用エントリーポイント（単体スクリプト版）。
+- 役割: パネル版と同じ効果を、ScriptUI ダイアログから適用します。パネル版より大幅に遅く、部分適用とランダム性の調節には対応しません。
+- 依存: `ink-bleed-panel/js/ink-engine.js`。
+- 保存: 設定を `Folder.userData` の `InkBleedKasure_settings.txt` に書き込みます。
+
+### `scripts/ink-bleed/ink-bleed-panel/js/ink-engine.js`
+
+- 種別: パネル版と単体スクリプト版が共有する内部ライブラリ。
+- 役割: 符号付き距離場とノイズで滲み・かすれの輪郭を計算し、閉じた点列として返します。Illustrator DOM には触れません。
